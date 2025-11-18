@@ -12,10 +12,14 @@
 
             <!-- 值转换器 -->
             <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+            <converters:BoolToStringConverter x:Key="BoolToStringConverter" />
             <converters:BoolToTextConverter x:Key="BoolToTextConverter" />
             <converters:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+            <converters:IntToBoolConverter x:Key="IntToBoolConverter" />
             <converters:IntToProgressConverter x:Key="IntToProgressConverter" />
             <converters:StringToBoolConverter x:Key="StringToBoolConverter" />
+            <converters:StringEqualityConverter x:Key="StringEqualityConverter" />
+            <converters:StringEqualityToColorConverter x:Key="StringEqualityToColorConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

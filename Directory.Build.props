@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- 禁用Android和Tizen平台工作负载检查 -->
+    <DisableAndroidWorkloadCheck>true</DisableAndroidWorkloadCheck>
+    <DisableTizenWorkloadCheck>true</DisableTizenWorkloadCheck>
+    <DisableMacOSWorkloadCheck>true</DisableMacOSWorkloadCheck>
+    <DisableIosWorkloadCheck>true</DisableIosWorkloadCheck>
+    <DisableMacCatalystWorkloadCheck>true</DisableMacCatalystWorkloadCheck>
+  </PropertyGroup>
+</Project>
