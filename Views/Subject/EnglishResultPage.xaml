@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.Subject"
+             x:Class="SmartEduApp.Views.Subject.EnglishResultPage"
+             x:DataType="vm:EnglishResultViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <!-- 顶部标题 -->
+            <Border StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#E3F2FD"
+                    Stroke="#1976D2"
+                    StrokeThickness="3"
+                    Padding="20"
+                    Margin="0,20,0,0">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.3"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🎉 Great Job!"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#0D47A1"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding ModuleName}"
+                           FontSize="20"
+                           TextColor="#666666"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 正确率圆环显示 -->
+            <Border StrokeShape="RoundRectangle 20"
+                    BackgroundColor="White"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="30"
+                    HeightRequest="250">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="8" Opacity="0.2"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="15" VerticalOptions="Center">
+                    <!-- 正确率大数字 -->
+                    <Label Text="{Binding Accuracy, StringFormat='{0:F0}%'}"
+                           FontSize="72"
+                           FontAttributes="Bold"
+                           TextColor="{Binding RatingColor}"
+                           HorizontalOptions="Center"/>
+
+                    <!-- 评价 -->
+                    <Border BackgroundColor="{Binding RatingColor}"
+                            StrokeShape="RoundRectangle 15"
+                            Padding="15,8"
+                            HorizontalOptions="Center">
+                        <Label Text="{Binding PerformanceRating}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                    </Border>
+
+                    <!-- 鼓励消息 -->
+                    <Label Text="{Binding EncouragementMessage}"
+                           FontSize="16"
+                           TextColor="#666666"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 详细统计 -->
+            <Border StrokeShape="RoundRectangle 15"
+                    BackgroundColor="White"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.15"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="📊 学习统计"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           Margin="0,0,0,10"/>
+
+                    <Grid RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,*"
+                          RowSpacing="15"
+                          ColumnSpacing="10">
+
+                        <!-- 总题数 -->
+                        <Border Grid.Row="0" Grid.Column="0"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="#E3F2FD"
+                                Stroke="#2196F3"
+                                StrokeThickness="2"
+                                Padding="15">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="总题数"
+                                       FontSize="14"
+                                       TextColor="#666666"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="{Binding TotalQuestions}"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="#2196F3"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- 正确数 -->
+                        <Border Grid.Row="0" Grid.Column="1"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="#E8F5E9"
+                                Stroke="#4CAF50"
+                                StrokeThickness="2"
+                                Padding="15">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="正确数"
+                                       FontSize="14"
+                                       TextColor="#666666"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="{Binding CorrectCount}"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="#4CAF50"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- 错误数 -->
+                        <Border Grid.Row="1" Grid.Column="0"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="#FFEBEE"
+                                Stroke="#F44336"
+                                StrokeThickness="2"
+                                Padding="15">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="错误数"
+                                       FontSize="14"
+                                       TextColor="#666666"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="{Binding WrongCount}"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="#F44336"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- 经验值 -->
+                        <Border Grid.Row="1" Grid.Column="1"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="#FFF3E0"
+                                Stroke="#FF9800"
+                                StrokeThickness="2"
+                                Padding="15">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="经验值"
+                                       FontSize="14"
+                                       TextColor="#666666"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="{Binding ExperienceGained, StringFormat='+{0}'}"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF9800"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 成就显示 -->
+            <Border IsVisible="{Binding HasAchievement}"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#FFF9C4"
+                    Stroke="#FBC02D"
+                    StrokeThickness="2"
+                    Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                </Border.Shadow>
+                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <Label Text="🏆"
+                           FontSize="40"
+                           VerticalOptions="Center"/>
+                    <VerticalStackLayout Spacing="5" VerticalOptions="Center">
+                        <Label Text="获得成就！"
+                               FontSize="16"
+                               TextColor="#666666"/>
+                        <Label Text="{Binding AchievementName}"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#F57C00"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- 操作按钮 -->
+            <VerticalStackLayout Spacing="15" Margin="0,10,0,20">
+
+                <!-- 继续学习 -->
+                <Button Text="继续学习 Continue 📚"
+                        Command="{Binding ContinueLearningCommand}"
+                        BackgroundColor="#43A047"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+
+                <!-- 查看错题 -->
+                <Button Text="查看错题 Review Mistakes 📝"
+                        Command="{Binding ViewMistakesCommand}"
+                        IsVisible="{Binding WrongCount, Converter={StaticResource IntToBoolConverter}}"
+                        BackgroundColor="#FF9800"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+
+                <!-- 返回主页 -->
+                <Button Text="返回主页 Home 🏠"
+                        Command="{Binding ReturnToHomeCommand}"
+                        BackgroundColor="#1976D2"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

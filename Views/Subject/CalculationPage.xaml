@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.Subject"
+             x:Class="SmartEduApp.Views.Subject.CalculationPage"
+             x:DataType="vm:CalculationViewModel"
+             Title="{Binding Title}"
+             Shell.BackButtonBehavior="{x:Null}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="0">
+        
+        <!-- 顶部进度栏 -->
+        <Grid BackgroundColor="#2196F3" 
+              Padding="20,10"
+              RowDefinitions="Auto,Auto"
+              ColumnDefinitions="*,Auto,Auto"
+              Grid.Row="0">
+            
+            <!-- 进度文本 -->
+            <Label Text="{Binding Progress}"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center"
+                   Grid.Row="0" Grid.Column="0"/>
+            
+            <!-- 计时器 -->
+            <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="5">
+                <Label Text="⏱️"
+                       FontSize="16"
+                       VerticalOptions="Center"/>
+                <Label Text="{Binding TimeText}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            
+            <!-- 退出按钮 -->
+            <Button Text="✕"
+                    Command="{Binding ExitExerciseCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="24"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    CornerRadius="20"
+                    Grid.Row="0" Grid.Column="2"/>
+            
+            <!-- 进度条 -->
+            <ProgressBar Progress="{Binding CurrentIndex, Converter={StaticResource IntToProgressConverter}, ConverterParameter={Binding TotalCount}}"
+                        ProgressColor="White"
+                        BackgroundColor="#1976D2"
+                        HeightRequest="4"
+                        Margin="0,10,0,0"
+                        Grid.Row="1" Grid.ColumnSpan="3"/>
+        </Grid>
+
+        <!-- 主内容区域 -->
+        <ScrollView Grid.Row="1" Padding="20">
+            <VerticalStackLayout Spacing="30">
+                
+                <!-- 题目卡片 -->
+                <Frame BorderColor="#E0E0E0"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="30"
+                       BackgroundColor="White">
+                    <VerticalStackLayout Spacing="20">
+                        
+                        <!-- 题号 -->
+                        <Label Text="{Binding CurrentProblem.Index, StringFormat='第 {0} 题'}"
+                               FontSize="14"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                        
+                        <!-- 题目 -->
+                        <Label Text="{Binding CurrentProblem.Question}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="#333"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               LineBreakMode="WordWrap"/>
+                        
+                        <!-- 答案输入框 -->
+                        <Frame BorderColor="#2196F3"
+                               CornerRadius="10"
+                               Padding="0"
+                               HasShadow="False">
+                            <Entry Text="{Binding StudentAnswer}"
+                                   Placeholder="在这里输入答案"
+                                   PlaceholderColor="#999"
+                                   FontSize="24"
+                                   HorizontalTextAlignment="Center"
+                                   Keyboard="Numeric"
+                                   ReturnCommand="{Binding SubmitAnswerCommand}"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+
+                        <!-- 反馈提示 -->
+                        <Frame IsVisible="{Binding ShowFeedback}"
+                               BackgroundColor="{Binding IsAnswerCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#C8E6C9,#FFCDD2'}"
+                               BorderColor="{Binding IsAnswerCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#4CAF50,#F44336'}"
+                               CornerRadius="10"
+                               Padding="15">
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                                <Label Text="{Binding IsAnswerCorrect, Converter={StaticResource BoolToStringConverter}, ConverterParameter='✓,✗'}"
+                                       FontSize="24"
+                                       TextColor="{Binding IsAnswerCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#4CAF50,#F44336'}"/>
+                                <Label Text="{Binding IsAnswerCorrect, Converter={StaticResource BoolToStringConverter}, ConverterParameter='回答正确！,答案不对，再想想'}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding IsAnswerCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#4CAF50,#F44336'}"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- 数字键盘 -->
+                <Grid RowDefinitions="*,*,*,*" 
+                      ColumnDefinitions="*,*,*"
+                      RowSpacing="10"
+                      ColumnSpacing="10">
+                    
+                    <!-- 数字按钮 1-9 -->
+                    <Button Text="1" Grid.Row="0" Grid.Column="0" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="2" Grid.Row="0" Grid.Column="1" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="3" Grid.Row="0" Grid.Column="2" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    
+                    <Button Text="4" Grid.Row="1" Grid.Column="0" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="5" Grid.Row="1" Grid.Column="1" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="6" Grid.Row="1" Grid.Column="2" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    
+                    <Button Text="7" Grid.Row="2" Grid.Column="0" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="8" Grid.Row="2" Grid.Column="1" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="9" Grid.Row="2" Grid.Column="2" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    
+                    <Button Text="-" Grid.Row="3" Grid.Column="0" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="0" Grid.Row="3" Grid.Column="1" 
+                           Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+                    <Button Text="⌫" Grid.Row="3" Grid.Column="2" 
+                           Clicked="OnDeleteClicked" Style="{StaticResource NumberButtonStyle}"
+                           BackgroundColor="#FF5722"/>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 底部按钮区域 -->
+        <Grid Grid.Row="2" 
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="10"
+              Padding="20,10"
+              BackgroundColor="#F5F5F5">
+            
+            <Button Text="上一题"
+                    Command="{Binding PreviousProblemCommand}"
+                    BackgroundColor="#757575"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Grid.Column="0"/>
+            
+            <Button Text="提交"
+                    Command="{Binding SubmitAnswerCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Grid.Column="1"/>
+            
+            <Button Text="跳过"
+                    Command="{Binding SkipProblemCommand}"
+                    BackgroundColor="#FF9800"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Grid.Column="2"/>
+        </Grid>
+    </Grid>
+</ContentPage>

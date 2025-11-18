@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SmartEduApp.ViewModels.Subject"
+             x:Class="SmartEduApp.Views.Subject.VocabularyPracticePage"
+             x:DataType="viewmodels:VocabularyPracticeViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="True">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="20">
+
+        <!-- 进度条 -->
+        <Border Grid.Row="0"
+                StrokeShape="RoundRectangle 12"
+                BackgroundColor="White"
+                Stroke="#E0E0E0"
+                Padding="15">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="学习进度"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#333"
+                           VerticalOptions="Center"/>
+                    <Label Grid.Column="1"
+                           Text="{Binding ProgressText}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1976D2"
+                           VerticalOptions="Center"/>
+                </Grid>
+                <ProgressBar Progress="{Binding ProgressPercentage}"
+                             ProgressColor="#1976D2"
+                             HeightRequest="8"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- 单词显示区域 -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="25" VerticalOptions="Center">
+
+                <!-- 单词大字 -->
+                <Border StrokeShape="RoundRectangle 20"
+                        BackgroundColor="#E3F2FD"
+                        Stroke="#1976D2"
+                        StrokeThickness="3"
+                        Padding="40"
+                        HorizontalOptions="Center">
+                    <Label Text="{Binding CurrentVocabulary.Word}"
+                           FontSize="80"
+                           FontAttributes="Bold"
+                           TextColor="#0D47A1"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <!-- 音标和发音 -->
+                <Border StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#FFF3E0"
+                        Padding="20">
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                        <Label Text="🔊"
+                               FontSize="28"
+                               VerticalOptions="Center"/>
+                        <Label Text="{Binding CurrentVocabulary.Pronunciation}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#E65100"
+                               VerticalOptions="Center"/>
+                        <Button Text="📢"
+                                Command="{Binding PlayPronunciationCommand}"
+                                BackgroundColor="#FF9800"
+                                TextColor="White"
+                                FontSize="20"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                CornerRadius="25"
+                                VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 中文意思 -->
+                <Border StrokeShape="RoundRectangle 15"
+                        BackgroundColor="White"
+                        Stroke="#E0E0E0"
+                        Padding="20">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="📚 中文意思"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#666"/>
+                        <Label Text="{Binding CurrentVocabulary.ChineseMeaning}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#333"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 词性 -->
+                <Border StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FCE4EC"
+                        Padding="15"
+                        IsVisible="{Binding HasPartOfSpeech}">
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="📖"
+                               FontSize="20"
+                               VerticalOptions="Center"/>
+                        <Label Text="词性："
+                               FontSize="16"
+                               TextColor="#666"
+                               VerticalOptions="Center"/>
+                        <Label Text="{Binding CurrentVocabulary.PartOfSpeech}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#C2185B"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 例句 -->
+                <Border StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#E8F5E9"
+                        Padding="20"
+                        IsVisible="{Binding HasExampleSentence}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="💬 例句"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#666"/>
+                        <Label Text="{Binding CurrentVocabulary.ExampleSentence}"
+                               FontSize="18"
+                               TextColor="#2E7D32"
+                               FontAttributes="Italic"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 单词详情 -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <!-- 分类 -->
+                    <Border Grid.Column="0"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="#E1F5FE"
+                            Padding="15">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="🏷️"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding CurrentVocabulary.Category}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#0277BD"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- 年级 -->
+                    <Border Grid.Column="1"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="#FFF3E0"
+                            Padding="15">
+                        <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="🎓"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding CurrentVocabulary.Grade, StringFormat='{0}年级'}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#F57C00"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- 标记难点按钮 -->
+                <Button Text="{Binding IsMarkedAsDifficult, Converter={StaticResource BoolToTextConverter}, ConverterParameter='✅ 已标记为难点,⭐ 标记为难点'}"
+                        Command="{Binding MarkAsDifficultCommand}"
+                        BackgroundColor="{Binding IsMarkedAsDifficult, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#FF9800,#E0E0E0'}"
+                        TextColor="{Binding IsMarkedAsDifficult, Converter={StaticResource BoolToColorConverter}, ConverterParameter='White,#666'}"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="50"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 导航按钮 -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="15">
+            <Button Grid.Column="0"
+                    Text="⬅️ 上一个"
+                    Command="{Binding PreviousVocabularyCommand}"
+                    IsEnabled="{Binding CurrentIndex, Converter={StaticResource IntToBoolConverter}}"
+                    BackgroundColor="#757575"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="55"/>
+
+            <Button Grid.Column="1"
+                    Text="下一个 ➡️"
+                    Command="{Binding NextVocabularyCommand}"
+                    BackgroundColor="#43A047"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="55"/>
+        </Grid>
+
+        <!-- 加载指示器 -->
+        <ActivityIndicator Grid.Row="1"
+                          IsRunning="{Binding IsBusy}"
+                          IsVisible="{Binding IsBusy}"
+                          Color="#1976D2"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

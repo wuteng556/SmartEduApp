@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.Subject"
+             x:Class="SmartEduApp.Views.Subject.PinyinPracticePage"
+             x:DataType="vm:PinyinPracticeViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="True"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- 标题区域 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="White"
+                    Stroke="#E53935"
+                    StrokeThickness="2"
+                    Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🎯 拼音练习"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#E53935"
+                           HorizontalOptions="Center"/>
+                    <Label Text="选择正确的拼音"
+                           FontSize="16"
+                           TextColor="#666666"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 进度条 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="White"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="{Binding ProgressText}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#E53935"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding AccuracyText}"
+                               FontSize="14"
+                               TextColor="#E53935"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                    <ProgressBar Progress="{Binding ProgressPercentage}"
+                                 ProgressColor="#E53935"
+                                 HeightRequest="8"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 汉字显示区域 -->
+            <Border StrokeShape="RoundRectangle 20"
+                    BackgroundColor="#FFF9C4"
+                    Stroke="#FBC02D"
+                    StrokeThickness="3"
+                    Padding="40"
+                    HeightRequest="200">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.3"/>
+                </Border.Shadow>
+                <Grid>
+                    <Label Text="{Binding CurrentCharacter.Character}"
+                           FontSize="120"
+                           FontAttributes="Bold"
+                           TextColor="#F57C00"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+                    <!-- 播放发音按钮 -->
+                    <Button Text="🔊"
+                            Command="{Binding PlayPronunciationCommand}"
+                            BackgroundColor="#EF5350"
+                            TextColor="White"
+                            FontSize="24"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            CornerRadius="25"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start"
+                            Margin="0,10,10,0">
+                        <Button.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.3"/>
+                        </Button.Shadow>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- 提示文本 -->
+            <Label Text="请选择这个汉字的正确拼音："
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333333"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,0"/>
+
+            <!-- 拼音选项 -->
+            <Grid RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="15"
+                  ColumnSpacing="15">
+
+                <Border Grid.Row="0" Grid.Column="0"
+                        StrokeShape="RoundRectangle 15"
+                        StrokeThickness="3"
+                        Padding="20"
+                        HeightRequest="80"
+                        Stroke="{Binding PinyinOptions[0].BorderColor}"
+                        BackgroundColor="{Binding PinyinOptions[0].BackgroundColor}">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectOptionCommand}"
+                                            CommandParameter="{Binding PinyinOptions[0]}"/>
+                    </Border.GestureRecognizers>
+                    <Grid>
+                        <Label Text="{Binding PinyinOptions[0].Pinyin}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="#333333"/>
+                        <Label Text="{Binding PinyinOptions[0].Icon}"
+                               FontSize="24"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Margin="0,5,5,0"
+                               TextColor="{Binding PinyinOptions[0].ShowCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        StrokeShape="RoundRectangle 15"
+                        StrokeThickness="3"
+                        Padding="20"
+                        HeightRequest="80"
+                        Stroke="{Binding PinyinOptions[1].BorderColor}"
+                        BackgroundColor="{Binding PinyinOptions[1].BackgroundColor}">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectOptionCommand}"
+                                            CommandParameter="{Binding PinyinOptions[1]}"/>
+                    </Border.GestureRecognizers>
+                    <Grid>
+                        <Label Text="{Binding PinyinOptions[1].Pinyin}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="#333333"/>
+                        <Label Text="{Binding PinyinOptions[1].Icon}"
+                               FontSize="24"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Margin="0,5,5,0"
+                               TextColor="{Binding PinyinOptions[1].ShowCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        StrokeShape="RoundRectangle 15"
+                        StrokeThickness="3"
+                        Padding="20"
+                        HeightRequest="80"
+                        Stroke="{Binding PinyinOptions[2].BorderColor}"
+                        BackgroundColor="{Binding PinyinOptions[2].BackgroundColor}">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectOptionCommand}"
+                                            CommandParameter="{Binding PinyinOptions[2]}"/>
+                    </Border.GestureRecognizers>
+                    <Grid>
+                        <Label Text="{Binding PinyinOptions[2].Pinyin}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="#333333"/>
+                        <Label Text="{Binding PinyinOptions[2].Icon}"
+                               FontSize="24"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Margin="0,5,5,0"
+                               TextColor="{Binding PinyinOptions[2].ShowCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        StrokeShape="RoundRectangle 15"
+                        StrokeThickness="3"
+                        Padding="20"
+                        HeightRequest="80"
+                        Stroke="{Binding PinyinOptions[3].BorderColor}"
+                        BackgroundColor="{Binding PinyinOptions[3].BackgroundColor}">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectOptionCommand}"
+                                            CommandParameter="{Binding PinyinOptions[3]}"/>
+                    </Border.GestureRecognizers>
+                    <Grid>
+                        <Label Text="{Binding PinyinOptions[3].Pinyin}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="#333333"/>
+                        <Label Text="{Binding PinyinOptions[3].Icon}"
+                               FontSize="24"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Margin="0,5,5,0"
+                               TextColor="{Binding PinyinOptions[3].ShowCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"/>
+                    </Grid>
+                </Border>
+
+            </Grid>
+
+            <!-- 操作按钮 -->
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="15"
+                  Margin="0,20,0,0">
+
+                <!-- 提交答案按钮 -->
+                <Button Grid.Column="0"
+                        Text="✓ 提交答案"
+                        Command="{Binding SubmitAnswerCommand}"
+                        IsVisible="{Binding IsAnswerSubmitted, Converter={StaticResource InvertedBoolConverter}}"
+                        BackgroundColor="#E53935"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+
+                <!-- 下一题按钮 -->
+                <Button Grid.Column="1"
+                        Text="下一题 ➡️"
+                        Command="{Binding NextQuestionCommand}"
+                        IsVisible="{Binding IsAnswerSubmitted}"
+                        BackgroundColor="#E53935"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+            </Grid>
+
+            <!-- 答案反馈 -->
+            <Border IsVisible="{Binding IsAnswerSubmitted}"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{Binding IsCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E8F5E9|#FFEBEE'}"
+                    Stroke="{Binding IsCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"
+                    StrokeThickness="2"
+                    Padding="15"
+                    Margin="0,10,0,20">
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="{Binding IsCorrect, Converter={StaticResource BoolToStringConverter}, ConverterParameter='✓ 回答正确！|✗ 回答错误'}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{Binding IsCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

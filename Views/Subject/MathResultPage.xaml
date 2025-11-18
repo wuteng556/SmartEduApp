@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.Subject"
+             xmlns:models="clr-namespace:SmartEduApp.Models.Domain"
+             x:Class="SmartEduApp.Views.Subject.MathResultPage"
+             x:DataType="vm:MathResultViewModel"
+             Title="{Binding Title}"
+             Shell.BackButtonBehavior="{x:Null}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- 庆祝动画区域 -->
+            <Frame BorderColor="Transparent"
+                   CornerRadius="20"
+                   HasShadow="True"
+                   Padding="30"
+                   BackgroundColor="{Binding PerformanceColor}">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <!-- 表现等级 -->
+                    <Label Text="{Binding PerformanceLevel}"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                    
+                    <!-- 星星评价 -->
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="5"
+                                           BindableLayout.ItemsSource="{Binding StarIcons}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding .}"
+                                       FontSize="40"
+                                       TextColor="White"/>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                    
+                    <!-- 分数 -->
+                    <Label Text="{Binding Score, StringFormat='{0}分'}"
+                           FontSize="48"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                    
+                    <!-- 评语 -->
+                    <Label Text="{Binding Comment}"
+                           FontSize="16"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 统计信息 -->
+            <Frame BorderColor="#E0E0E0"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   Padding="20">
+                <Grid RowDefinitions="Auto,Auto,Auto" 
+                      ColumnDefinitions="*,*"
+                      RowSpacing="15">
+                    
+                    <!-- 正确率 -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                        <Label Text="正确率"
+                               FontSize="14"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding AccuracyText}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#4CAF50"
+                               HorizontalOptions="Center"
+                               Margin="0,5,0,0"/>
+                    </VerticalStackLayout>
+                    
+                    <!-- 用时 -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                        <Label Text="用时"
+                               FontSize="14"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding TimeText}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#2196F3"
+                               HorizontalOptions="Center"
+                               Margin="0,5,0,0"/>
+                    </VerticalStackLayout>
+                    
+                    <!-- 答对题数 -->
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                        <Label Text="答对题数"
+                               FontSize="14"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding CorrectCount, StringFormat='{0}题'}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#FF9800"
+                               HorizontalOptions="Center"
+                               Margin="0,5,0,0"/>
+                    </VerticalStackLayout>
+                    
+                    <!-- 总题数 -->
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <Label Text="总题数"
+                               FontSize="14"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding TotalCount, StringFormat='{0}题'}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#F06292"
+                               HorizontalOptions="Center"
+                               Margin="0,5,0,0"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- 新解锁的成就 -->
+            <Frame IsVisible="{Binding HasNewAchievements}"
+                   BorderColor="#FFD700"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   Padding="20"
+                   BackgroundColor="#FFF9C4">
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="🏆"
+                               FontSize="24"/>
+                        <Label Text="解锁新成就！"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#F57C00"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    
+                    <CollectionView ItemsSource="{Binding NewAchievements}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Achievement">
+                                <Frame BorderColor="#FFB300"
+                                       CornerRadius="10"
+                                       Padding="15"
+                                       Margin="0,5"
+                                       BackgroundColor="White">
+                                    <HorizontalStackLayout Spacing="15">
+                                        <Label Text="{Binding Icon}"
+                                               FontSize="32"
+                                               VerticalOptions="Center"/>
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding Name}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#333"/>
+                                            <Label Text="{Binding Description}"
+                                                   FontSize="12"
+                                                   TextColor="#666"
+                                                   Margin="0,5,0,0"/>
+                                        </VerticalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 操作按钮 -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+                <Button Text="再来一次"
+                        Command="{Binding TryAgainCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Grid.Column="0"/>
+                
+                <Button Text="返回主页"
+                        Command="{Binding BackToHomeCommand}"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Grid.Column="1"/>
+            </Grid>
+
+            <!-- 其他功能按钮 -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="查看错题"
+                        Command="{Binding ViewWrongAnswersCommand}"
+                        BackgroundColor="#FF9800"
+                        TextColor="White"
+                        CornerRadius="25"
+                        HeightRequest="45"
+                        Grid.Column="0"/>
+                
+                <Button Text="分享成绩"
+                        Command="{Binding ShareResultCommand}"
+                        BackgroundColor="#F06292"
+                        TextColor="White"
+                        CornerRadius="25"
+                        HeightRequest="45"
+                        Grid.Column="1"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

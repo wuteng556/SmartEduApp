@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SmartEduApp.ViewModels.Subject"
+             xmlns:converters="clr-namespace:SmartEduApp.Helpers.Converters"
+             x:Class="SmartEduApp.Views.Subject.ChineseLearningPage"
+             x:DataType="viewmodels:ChineseLearningViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:StringEqualityToColorConverter x:Key="StringEqualityToColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- 标题和欢迎信息 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="#FFEBEE"
+                    Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="语文学习"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#C62828" />
+                    <Label Text="{Binding CurrentStudent.Name, StringFormat='你好，{0}！开始今天的语文学习吧~'}"
+                           FontSize="16"
+                           TextColor="#424242" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 学习进度卡片 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="White"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="16">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                    <!-- 总学习量 -->
+                    <VerticalStackLayout Grid.Column="0" Spacing="8">
+                        <Label Text="总学习量"
+                               FontSize="14"
+                               TextColor="#757575" />
+                        <Label Text="{Binding TotalLearned}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="#E53935" />
+                        <Label Text="个汉字/词语"
+                               FontSize="12"
+                               TextColor="#9E9E9E" />
+                    </VerticalStackLayout>
+
+                    <!-- 今日学习 -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="8">
+                        <Label Text="今日学习"
+                               FontSize="14"
+                               TextColor="#757575" />
+                        <Label Text="{Binding TodayLearned}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="#EF5350" />
+                        <Label Text="个汉字/词语"
+                               FontSize="12"
+                               TextColor="#9E9E9E" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- 学习模块选择 -->
+            <Label Text="选择学习内容"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+            <Grid RowDefinitions="Auto,Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="12"
+                  ColumnSpacing="12">
+
+                <!-- 汉字认读 -->
+                <Border Grid.Row="0" Grid.Column="0"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FFEBEE"
+                        Stroke="{Binding SelectedModule, Converter={StaticResource StringEqualityToColorConverter}, ConverterParameter='Character|#D32F2F|#E0E0E0'}"
+                        StrokeThickness="3">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectCharacterModuleCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="20" Spacing="12" HeightRequest="140">
+                        <Label Text="📖"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <Label Text="汉字认读"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#C62828" />
+                        <Label Text="学习和认识汉字"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               TextColor="#424242" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 拼音练习 -->
+                <Border Grid.Row="0" Grid.Column="1"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FFCDD2"
+                        Stroke="{Binding SelectedModule, Converter={StaticResource StringEqualityToColorConverter}, ConverterParameter='Pinyin|#E53935|#E0E0E0'}"
+                        StrokeThickness="3">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectPinyinModuleCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="20" Spacing="12" HeightRequest="140">
+                        <Label Text="🎵"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <Label Text="拼音练习"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#C62828" />
+                        <Label Text="练习汉字拼音"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               TextColor="#424242" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 词语学习 -->
+                <Border Grid.Row="1" Grid.Column="0"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FFEBEE"
+                        Stroke="{Binding SelectedModule, Converter={StaticResource StringEqualityToColorConverter}, ConverterParameter='Word|#EF5350|#E0E0E0'}"
+                        StrokeThickness="3">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectWordModuleCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="20" Spacing="12" HeightRequest="140">
+                        <Label Text="📚"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <Label Text="词语学习"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#D32F2F" />
+                        <Label Text="学习常用词语"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               TextColor="#424242" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 阅读理解 -->
+                <Border Grid.Row="1" Grid.Column="1"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FFCDD2"
+                        Stroke="{Binding SelectedModule, Converter={StaticResource StringEqualityToColorConverter}, ConverterParameter='Reading|#F44336|#E0E0E0'}"
+                        StrokeThickness="3">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectReadingModuleCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="20" Spacing="12" HeightRequest="140">
+                        <Label Text="📰"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <Label Text="阅读理解"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#C62828" />
+                        <Label Text="阅读文章练习"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               TextColor="#424242" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 诗词学习 -->
+                <Border Grid.Row="2" Grid.Column="0"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="#FFEBEE"
+                        Stroke="{Binding SelectedModule, Converter={StaticResource StringEqualityToColorConverter}, ConverterParameter='Poem|#E57373|#E0E0E0'}"
+                        StrokeThickness="3">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectPoemModuleCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Padding="20" Spacing="12" HeightRequest="140">
+                        <Label Text="📜"
+                               FontSize="40"
+                               HorizontalOptions="Center" />
+                        <Label Text="诗词学习"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#D32F2F" />
+                        <Label Text="学习古诗词"
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               TextColor="#424242" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 模块描述 -->
+            <Border StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#FFEBEE"
+                    Padding="16"
+                    Margin="0,10,0,0">
+                <Label Text="{Binding ModuleDescription}"
+                       FontSize="14"
+                       TextColor="#C62828"
+                       HorizontalOptions="Center" />
+            </Border>
+
+            <!-- 年级和难度选择 -->
+            <VerticalStackLayout Spacing="16" Margin="0,10,0,0">
+
+                <!-- 年级选择 -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="选择年级"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="{Binding Grade, StringFormat='{0}年级'}"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               WidthRequest="80" />
+                        <Slider Minimum="1"
+                                Maximum="6"
+                                Value="{Binding Grade}"
+                                HorizontalOptions="FillAndExpand" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- 难度选择 -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="选择难度"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Picker SelectedItem="{Binding Difficulty}">
+                        <Picker.Items>
+                            <x:String>Easy</x:String>
+                            <x:String>Medium</x:String>
+                            <x:String>Hard</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- 开始学习按钮 -->
+            <Button Text="开始学习"
+                    Command="{Binding StartLearningCommand}"
+                    BackgroundColor="#D32F2F"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HeightRequest="60"
+                    CornerRadius="12"
+                    Margin="0,20,0,20" />
+
+            <!-- 繁忙指示器 -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="#E53935"
+                               HeightRequest="40" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels"
+             x:Class="SmartEduApp.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- 学生信息卡片 -->
+            <Border StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#E3F2FD"
+                    Stroke="#2196F3"
+                    StrokeThickness="2"
+                    Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="8" Opacity="0.3"/>
+                </Border.Shadow>
+
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <!-- 头像 -->
+                    <Border Grid.Column="0"
+                            StrokeShape="RoundRectangle 40"
+                            StrokeThickness="3"
+                            Stroke="#2196F3"
+                            HeightRequest="80"
+                            WidthRequest="80"
+                            BackgroundColor="#BBDEFB">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ViewProfileCommand}"/>
+                        </Border.GestureRecognizers>
+                        <Label Text="👦"
+                               FontSize="48"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <!-- 学生信息 -->
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="8">
+                        <Label Text="{Binding CurrentStudent.Name, FallbackValue='学生姓名'}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#1976D2"/>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="🎓"
+                                   FontSize="16"
+                                   VerticalOptions="Center"/>
+                            <Label Text="{Binding CurrentStudent.Grade, StringFormat='{0}年级'}"
+                                   FontSize="16"
+                                   TextColor="#666"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <!-- 经验值进度条 -->
+                        <VerticalStackLayout Spacing="4">
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="⭐"
+                                       FontSize="14"
+                                       VerticalOptions="Center"/>
+                                <Label Text="{Binding Level, StringFormat='LV.{0}'}"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF9800"
+                                       VerticalOptions="Center"/>
+                                <ProgressBar Progress="{Binding LevelProgress}"
+                                            ProgressColor="#FF9800"
+                                            WidthRequest="120"
+                                            HeightRequest="8"
+                                            VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- 积分徽章 -->
+                    <Border Grid.Column="2"
+                            StrokeShape="RoundRectangle 30"
+                            BackgroundColor="#FFD54F"
+                            Padding="12,8"
+                            VerticalOptions="Center">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🏅"
+                                   FontSize="20"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding CurrentPoints}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#F57C00"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="积分"
+                                   FontSize="10"
+                                   TextColor="#F57C00"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- 签到按钮 -->
+            <Button Text="{Binding IsTodaySignedIn, Converter={StaticResource BoolToTextConverter}, ConverterParameter='已签到,立即签到'}"
+                    Command="{Binding SignInCommand}"
+                    BackgroundColor="{Binding IsTodaySignedIn, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#9E9E9E,#4CAF50'}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="20"
+                    HeightRequest="45"
+                    IsEnabled="{Binding IsTodaySignedIn, Converter={StaticResource InvertedBoolConverter}}">
+                <Button.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.2"/>
+                </Button.Shadow>
+            </Button>
+
+            <!-- 今日学习数据 -->
+            <Label Text="今日学习"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333"/>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <!-- 学习时长 -->
+                <Border Grid.Column="0"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="White"
+                        Stroke="#E0E0E0"
+                        Padding="15">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,1" Radius="4" Opacity="0.1"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="⏱️"
+                               FontSize="28"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding TodayLearningMinutes, StringFormat='{0}分钟'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2196F3"
+                               HorizontalOptions="Center"/>
+                        <Label Text="学习时长"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 完成题目 -->
+                <Border Grid.Column="1"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="White"
+                        Stroke="#E0E0E0"
+                        Padding="15">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,1" Radius="4" Opacity="0.1"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="✏️"
+                               FontSize="28"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding TodayCompletedProblems, StringFormat='{0}题'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#4CAF50"
+                               HorizontalOptions="Center"/>
+                        <Label Text="完成题目"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 获得积分 -->
+                <Border Grid.Column="2"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="White"
+                        Stroke="#E0E0E0"
+                        Padding="15">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,1" Radius="4" Opacity="0.1"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🎁"
+                               FontSize="28"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding TodayEarnedPoints, StringFormat='+{0}'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#FF9800"
+                               HorizontalOptions="Center"/>
+                        <Label Text="获得积分"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 功能模块 -->
+            <Label Text="学习中心"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,10,0,0"/>
+
+            <Grid RowDefinitions="*,*" ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12">
+                <!-- 语文学习 -->
+                <Border Grid.Row="0" Grid.Column="0"
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#FFF3E0"
+                        Stroke="#FF9800"
+                        StrokeThickness="2"
+                        Padding="20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToChineseCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="📚"
+                               FontSize="40"
+                               HorizontalOptions="Center"/>
+                        <Label Text="语文学习"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#E65100"
+                               HorizontalOptions="Center"/>
+                        <ProgressBar Progress="{Binding ChineseProgress}"
+                                    ProgressColor="#FF9800"
+                                    HeightRequest="6"/>
+                        <Label Text="{Binding ChineseProgress, StringFormat='进度: {0:P0}'}"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 数学学习 -->
+                <Border Grid.Row="0" Grid.Column="1"
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#E3F2FD"
+                        Stroke="#2196F3"
+                        StrokeThickness="2"
+                        Padding="20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToMathCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="🔢"
+                               FontSize="40"
+                               HorizontalOptions="Center"/>
+                        <Label Text="数学学习"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0D47A1"
+                               HorizontalOptions="Center"/>
+                        <ProgressBar Progress="{Binding MathProgress}"
+                                    ProgressColor="#2196F3"
+                                    HeightRequest="6"/>
+                        <Label Text="{Binding MathProgress, StringFormat='进度: {0:P0}'}"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 英语学习 -->
+                <Border Grid.Row="1" Grid.Column="0"
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#FCE4EC"
+                        Stroke="#F06292"
+                        StrokeThickness="2"
+                        Padding="20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToEnglishCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="🌐"
+                               FontSize="40"
+                               HorizontalOptions="Center"/>
+                        <Label Text="英语学习"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#C2185B"
+                               HorizontalOptions="Center"/>
+                        <ProgressBar Progress="{Binding EnglishProgress}"
+                                    ProgressColor="#F06292"
+                                    HeightRequest="6"/>
+                        <Label Text="{Binding EnglishProgress, StringFormat='进度: {0:P0}'}"
+                               FontSize="12"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 兴趣培养 -->
+                <Border Grid.Row="1" Grid.Column="1"
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#E8F5E9"
+                        Stroke="#4CAF50"
+                        StrokeThickness="2"
+                        Padding="20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToInterestCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.2"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="🎨"
+                               FontSize="40"
+                               HorizontalOptions="Center"/>
+                        <Label Text="兴趣培养"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#1B5E20"
+                               HorizontalOptions="Center"/>
+                        <Label Text="绘画 音乐 编程"
+                               FontSize="10"
+                               TextColor="#666"
+                               HorizontalOptions="Center"
+                               Margin="0,8,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 快捷入口 -->
+            <Label Text="快捷入口"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,10,0,0"/>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <!-- 学习计划 -->
+                <Button Grid.Column="0"
+                        Text="📅&#x0a;学习计划"
+                        Command="{Binding NavigateToPlanCommand}"
+                        BackgroundColor="#03A9F4"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="70"
+                        FontSize="14"
+                        FontAttributes="Bold"/>
+
+                <!-- 成就中心 -->
+                <Button Grid.Column="1"
+                        Text="🏆&#x0a;成就中心"
+                        Command="{Binding NavigateToAchievementCommand}"
+                        BackgroundColor="#FFC107"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="70"
+                        FontSize="14"
+                        FontAttributes="Bold"/>
+
+                <!-- 家长中心 -->
+                <Button Grid.Column="2"
+                        Text="👨‍👩‍👧‍👦&#x0a;家长中心"
+                        Command="{Binding NavigateToParentCommand}"
+                        BackgroundColor="#F06292"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="70"
+                        FontSize="14"
+                        FontAttributes="Bold"/>
+            </Grid>
+
+            <!-- 刷新按钮 -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                              IsVisible="{Binding IsBusy}"
+                              Color="#2196F3"
+                              Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

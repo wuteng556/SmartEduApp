@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.Subject"
+             x:Class="SmartEduApp.Views.Subject.ReadingPracticePage"
+             x:DataType="vm:ReadingPracticeViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="True"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- 标题区域 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="White"
+                    Stroke="#EF5350"
+                    StrokeThickness="2"
+                    Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📖 阅读理解"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#EF5350"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding CurrentArticle.Title}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 进度条 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="White"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="{Binding ProgressText}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#EF5350"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding AccuracyText}"
+                               FontSize="14"
+                               TextColor="#E53935"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                    <ProgressBar Progress="{Binding ProgressPercentage}"
+                                 ProgressColor="#EF5350"
+                                 HeightRequest="8"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 文章内容 -->
+            <Border StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#FFFBF0"
+                    Stroke="#FFE0B2"
+                    StrokeThickness="2"
+                    Padding="20"
+                    MaximumHeightRequest="300">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.2"/>
+                </Border.Shadow>
+                <ScrollView>
+                    <Label Text="{Binding CurrentArticle.Content}"
+                           FontSize="16"
+                           LineHeight="1.6"
+                           TextColor="#333333"/>
+                </ScrollView>
+            </Border>
+
+            <!-- 题目区域 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="White"
+                    Stroke="#E0E0E0"
+                    StrokeThickness="1"
+                    Padding="15">
+                <VerticalStackLayout Spacing="15">
+                    <!-- 题目文本 -->
+                    <Label Text="{Binding CurrentQuestion.QuestionText}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           LineBreakMode="WordWrap"/>
+
+                    <!-- 答案选项 -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding QuestionOptions}"
+                                       Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:QuestionOption">
+                                <Border StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="2"
+                                        Padding="15"
+                                        Stroke="{Binding BorderColor}"
+                                        BackgroundColor="{Binding BackgroundColor}">
+                                    <Border.Shadow>
+                                        <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.15"/>
+                                    </Border.Shadow>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReadingPracticeViewModel}}, Path=SelectOptionCommand}"
+                                                            CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <!-- 选项字母 -->
+                                        <Border Grid.Column="0"
+                                                WidthRequest="35"
+                                                HeightRequest="35"
+                                                StrokeShape="RoundRectangle 17.5"
+                                                BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#E0E0E0'}"
+                                                Stroke="Transparent">
+                                            <Label Text="{Binding Letter}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}, ConverterParameter='White|#666666'}"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+                                        </Border>
+
+                                        <!-- 选项文本 -->
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Text}"
+                                               FontSize="16"
+                                               TextColor="#333333"
+                                               VerticalOptions="Center"
+                                               Margin="12,0,0,0"
+                                               LineBreakMode="WordWrap"/>
+
+                                        <!-- 正确/错误图标 -->
+                                        <Label Grid.Column="2"
+                                               Text="{Binding Icon}"
+                                               FontSize="24"
+                                               TextColor="{Binding ShowCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"
+                                               VerticalOptions="Center"
+                                               IsVisible="{Binding Icon, Converter={StaticResource StringToBoolConverter}}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 操作按钮 -->
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="15"
+                  Margin="0,10,0,0">
+
+                <!-- 提交答案按钮 -->
+                <Button Grid.Column="0"
+                        Text="✓ 提交答案"
+                        Command="{Binding SubmitAnswerCommand}"
+                        IsVisible="{Binding IsAnswerSubmitted, Converter={StaticResource InvertedBoolConverter}}"
+                        BackgroundColor="#E53935"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+
+                <!-- 下一题按钮 -->
+                <Button Grid.Column="1"
+                        Text="下一题 ➡️"
+                        Command="{Binding NextQuestionCommand}"
+                        IsVisible="{Binding IsAnswerSubmitted}"
+                        BackgroundColor="#EF5350"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="55">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
+            </Grid>
+
+            <!-- 答案反馈 -->
+            <Border IsVisible="{Binding IsAnswerSubmitted}"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{Binding IsCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E8F5E9|#FFEBEE'}"
+                    Stroke="{Binding IsCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"
+                    StrokeThickness="2"
+                    Padding="15"
+                    Margin="0,10,0,20">
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="{Binding IsCorrect, Converter={StaticResource BoolToStringConverter}, ConverterParameter='✓ 回答正确！|✗ 回答错误'}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{Binding IsCorrect, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#E53935|#F44336'}"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

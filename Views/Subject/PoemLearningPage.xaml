@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.Subject"
+             x:Class="SmartEduApp.Views.Subject.PoemLearningPage"
+             x:DataType="vm:PoemLearningViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+
+        <!-- 顶部进度条 -->
+        <Border Grid.Row="0"
+                BackgroundColor="#FFEBEE"
+                StrokeThickness="0"
+                Padding="15"
+                Margin="0,0,0,20">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       Text="{Binding ProgressText}"
+                       FontSize="16"
+                       VerticalOptions="Center"
+                       TextColor="#C62828"/>
+                <ProgressBar Grid.Column="0"
+                             Progress="{Binding ProgressPercentage}"
+                             ProgressColor="#E53935"
+                             VerticalOptions="End"
+                             Margin="0,5,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- 诗词内容区域 -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20" Padding="10">
+
+                <!-- 诗词标题 -->
+                <Label Text="{Binding CurrentPoem.Title}"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#C62828"/>
+
+                <!-- 作者信息 -->
+                <Label Text="{Binding CurrentPoem.Author}"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       TextColor="#7F8C8D"
+                       Margin="0,0,0,20"/>
+
+                <!-- 诗词正文 - 垂直居中显示 -->
+                <Border BackgroundColor="White"
+                        Stroke="#E0E0E0"
+                        StrokeThickness="1"
+                        Padding="30"
+                        MinimumHeightRequest="300">
+                    <VerticalStackLayout Spacing="15"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center">
+                        <CollectionView ItemsSource="{Binding ContentLines}"
+                                      HorizontalOptions="Center">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Label Text="{Binding .}"
+                                         FontSize="24"
+                                         HorizontalOptions="Center"
+                                         TextColor="#34495E"
+                                         LineHeight="1.8"
+                                         Margin="0,5"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 功能按钮区 -->
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10"
+                      Margin="0,20,0,0">
+                    <Button Grid.Column="0"
+                            Text="播放朗读"
+                            Command="{Binding PlayRecitationCommand}"
+                            BackgroundColor="#E53935"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Padding="15"/>
+                    <Button Grid.Column="1"
+                            Text="诗词详解"
+                            Command="{Binding ViewExplanationCommand}"
+                            BackgroundColor="#EF5350"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Padding="15"/>
+                </Grid>
+
+                <!-- 收藏按钮 -->
+                <Button Command="{Binding ToggleFavoriteCommand}"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Padding="15"
+                        HorizontalOptions="Fill">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button"
+                                   Binding="{Binding IsFavorite}"
+                                   Value="True">
+                            <Setter Property="Text" Value="已收藏 ⭐" />
+                            <Setter Property="BackgroundColor" Value="#D32F2F" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Button"
+                                   Binding="{Binding IsFavorite}"
+                                   Value="False">
+                            <Setter Property="Text" Value="收藏" />
+                            <Setter Property="BackgroundColor" Value="#95A5A6" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 底部导航按钮 -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10"
+              Margin="0,20,0,0">
+            <Button Grid.Column="0"
+                    Text="上一首"
+                    Command="{Binding PreviousPoemCommand}"
+                    BackgroundColor="#95A5A6"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="50"/>
+            <Button Grid.Column="1"
+                    Text="下一首"
+                    Command="{Binding NextPoemCommand}"
+                    BackgroundColor="#E53935"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="50"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>

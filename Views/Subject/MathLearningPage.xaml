@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.Subject"
+             x:Class="SmartEduApp.Views.Subject.MathLearningPage"
+             x:DataType="vm:MathLearningViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- 标题和进度 -->
+            <Frame BorderColor="#2196F3" CornerRadius="15" HasShadow="True">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                    <Label Text="数学学习"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#2196F3"
+                           Grid.Row="0" Grid.Column="0"/>
+                    
+                    <Label Text="{Binding ProgressText}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#4CAF50"
+                           Grid.Row="0" Grid.Column="1"
+                           VerticalOptions="Center"/>
+                    
+                    <Label Text="选择知识点开始练习"
+                           FontSize="14"
+                           TextColor="#666"
+                           Grid.Row="1" Grid.Column="0"
+                           Grid.ColumnSpan="2"
+                           Margin="0,10,0,0"/>
+                </Grid>
+            </Frame>
+
+            <!-- 知识点选择 -->
+            <Label Text="选择知识点" 
+                   FontSize="18" 
+                   FontAttributes="Bold"
+                   TextColor="#333"/>
+
+            <CollectionView ItemsSource="{Binding KnowledgePoints}"
+                           SelectionMode="Single">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:KnowledgePointItem">
+                        <Frame BorderColor="{Binding MasteryColor}"
+                               CornerRadius="10"
+                               Padding="15"
+                               BackgroundColor="{Binding BackgroundColor}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MathLearningViewModel}}, Path=KnowledgePointSelectedCommand}"
+                                                     CommandParameter="{Binding .}"/>
+                            </Frame.GestureRecognizers>
+                            
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <!-- 图标 -->
+                                <Label Text="{Binding Icon}"
+                                       FontSize="32"
+                                       VerticalOptions="Center"
+                                       Grid.Column="0"/>
+                                
+                                <!-- 知识点名称 -->
+                                <VerticalStackLayout Grid.Column="1" Margin="15,0">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#333"/>
+                                    <Label Text="{Binding MasteryText}"
+                                           FontSize="12"
+                                           TextColor="{Binding MasteryColor}"
+                                           Margin="0,5,0,0"/>
+                                </VerticalStackLayout>
+                                
+                                <!-- 选中指示器 -->
+                                <Label Text="✓"
+                                       FontSize="24"
+                                       TextColor="#2196F3"
+                                       IsVisible="{Binding IsSelected}"
+                                       VerticalOptions="Center"
+                                       Grid.Column="2"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- 难度选择 -->
+            <Label Text="选择难度" 
+                   FontSize="18" 
+                   FontAttributes="Bold"
+                   TextColor="#333"
+                   Margin="0,20,0,0"/>
+
+            <FlexLayout Wrap="Wrap"
+                       JustifyContent="SpaceEvenly"
+                       AlignItems="Start"
+                       BindableLayout.ItemsSource="{Binding Difficulties}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DifficultyLevel">
+                        <Frame BorderColor="{Binding Color}"
+                               CornerRadius="20"
+                               Padding="20,10"
+                               Margin="5"
+                               BackgroundColor="{Binding BackgroundColor}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MathLearningViewModel}}, Path=DifficultySelectedCommand}"
+                                                     CommandParameter="{Binding Level}"/>
+                            </Frame.GestureRecognizers>
+
+                            <Label Text="{Binding Name}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="{Binding Color}"/>
+                        </Frame>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <!-- 开始按钮 -->
+            <Button Text="开始练习"
+                    Command="{Binding StartPracticeCommand}"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    Margin="0,20,0,0"/>
+
+            <!-- 加载指示器 -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                              IsVisible="{Binding IsBusy}"
+                              Color="#2196F3"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

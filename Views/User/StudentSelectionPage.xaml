@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartEduApp.ViewModels.User"
+             xmlns:models="clr-namespace:SmartEduApp.Models.Domain"
+             x:Class="SmartEduApp.Views.User.StudentSelectionPage"
+             x:DataType="vm:StudentSelectionViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="True">
+
+    <Grid RowDefinitions="*,Auto" Padding="20">
+
+        <!-- 学生列表区域 -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="20">
+
+                <!-- 欢迎标题 -->
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="👋 欢迎来到"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#2196F3"
+                           HorizontalOptions="Center"/>
+                    <Label Text="小学智慧教育"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="#1976D2"
+                           HorizontalOptions="Center"/>
+                    <Label Text="请选择要登录的学生"
+                           FontSize="16"
+                           TextColor="#666"
+                           HorizontalOptions="Center"
+                           Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+
+                <!-- 无学生提示 -->
+                <Border IsVisible="{Binding HasNoStudents}"
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="#FFF3E0"
+                        Stroke="#FF9800"
+                        Padding="30"
+                        Margin="0,20,0,0">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="📝"
+                               FontSize="48"
+                               HorizontalOptions="Center"/>
+                        <Label Text="还没有学生账号"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#E65100"
+                               HorizontalOptions="Center"/>
+                        <Label Text="点击下方按钮创建第一个学生账号"
+                               FontSize="14"
+                               TextColor="#666"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 学生列表 -->
+                <CollectionView ItemsSource="{Binding Students}"
+                               SelectionMode="None"
+                               IsVisible="{Binding HasNoStudents, Converter={StaticResource InvertedBoolConverter}}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Student">
+                            <Border StrokeShape="RoundRectangle 15"
+                                   BackgroundColor="White"
+                                   Stroke="#2196F3"
+                                   StrokeThickness="2"
+                                   Padding="20">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:StudentSelectionViewModel}}, Path=SelectStudentCommand}"
+                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                <Border.Shadow>
+                                    <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.2"/>
+                                </Border.Shadow>
+
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                                    <!-- 头像 -->
+                                    <Border Grid.Column="0"
+                                           StrokeShape="RoundRectangle 35"
+                                           StrokeThickness="3"
+                                           Stroke="#2196F3"
+                                           HeightRequest="70"
+                                           WidthRequest="70"
+                                           BackgroundColor="#BBDEFB">
+                                        <Label Text="{Binding Gender, Converter={StaticResource BoolToTextConverter}, ConverterParameter='👦,👧'}"
+                                               FontSize="40"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Border>
+
+                                    <!-- 学生信息 -->
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="8">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="22"
+                                               FontAttributes="Bold"
+                                               TextColor="#1976D2"/>
+
+                                        <HorizontalStackLayout Spacing="15">
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="🎓"
+                                                       FontSize="14"
+                                                       VerticalOptions="Center"/>
+                                                <Label Text="{Binding Grade, StringFormat='{0}年级'}"
+                                                       FontSize="14"
+                                                       TextColor="#666"
+                                                       VerticalOptions="Center"/>
+                                            </HorizontalStackLayout>
+
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="⭐"
+                                                       FontSize="14"
+                                                       VerticalOptions="Center"/>
+                                                <Label Text="{Binding Level, StringFormat='LV.{0}'}"
+                                                       FontSize="14"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#FF9800"
+                                                       VerticalOptions="Center"/>
+                                            </HorizontalStackLayout>
+
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="🏅"
+                                                       FontSize="14"
+                                                       VerticalOptions="Center"/>
+                                                <Label Text="{Binding CurrentPoints}"
+                                                       FontSize="14"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#FFD54F"
+                                                       VerticalOptions="Center"/>
+                                            </HorizontalStackLayout>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+
+                                    <!-- 选择图标 -->
+                                    <Label Grid.Column="2"
+                                           Text="➡️"
+                                           FontSize="28"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 创建新学生按钮 -->
+        <Button Grid.Row="1"
+                Text="➕ 创建新学生"
+                Command="{Binding CreateNewStudentCommand}"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="25"
+                HeightRequest="55"
+                Margin="0,20,0,0">
+            <Button.Shadow>
+                <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.3"/>
+            </Button.Shadow>
+        </Button>
+
+        <!-- 加载指示器 -->
+        <ActivityIndicator Grid.Row="0"
+                          IsRunning="{Binding IsBusy}"
+                          IsVisible="{Binding IsBusy}"
+                          Color="#2196F3"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>
