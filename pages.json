@@ -44,18 +44,16 @@
 				"navigationBarTitleText": "注册",
 				"navigationStyle": "custom"
 			}
+		},
+		{
+			"path": "pages/login/emptyLogin",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
 		}
 	],
-	// "subPackages": [
-	//     {
-	//       "root": "subpackages/goods", // 分包根目录
-	//       "name": "goods", // 分包别名（预加载用）
-	//       "pages": [
-	//         {"path": "list/list", "style": {"navigationBarTitleText": "商品列表"}},
-	//         {"path": "detail/detail", "style": {"navigationBarTitleText": "商品详情"}}
-	//       ]
-	//     }
-	// ],
+
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "uni-app",

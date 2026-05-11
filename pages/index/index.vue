@@ -189,6 +189,16 @@ export default {
       this.fetchCourses();
     },
     handleEntryClick(item) {
+      const isLogin = uni.getStorageSync('token') ? true : false;
+      
+      if (!isLogin) {
+        uni.navigateTo({
+          url: "/pages/login/emptyLogin"
+        });
+        return;
+      }
+
+
       uni.switchTab({ url: item.path });
     },
     goSearch() {
